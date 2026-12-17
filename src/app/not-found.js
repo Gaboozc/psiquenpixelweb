@@ -6,7 +6,7 @@ export default function NotFound() {
     <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 dungeon-bg">
       <div
         className="w-full max-w-lg pixel-border p-10 text-center flex flex-col items-center gap-6"
-        style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         {/* Pixel art death screen */}
         <p

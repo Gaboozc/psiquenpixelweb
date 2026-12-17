@@ -156,7 +156,7 @@ export default async function ArticlePage({ params }) {
               <a
                 href={`/blog/${prev.slug}`}
                 className="pixel-border p-4 flex flex-col gap-1 hover:-translate-y-0.5 transition-transform"
-                style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+                style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
               >
                 <span className="text-brand-muted text-[8px]" style={{ fontFamily: 'var(--font-pixel)' }}>← {navLabel(prev, 'ANTERIOR')}</span>
                 <span className="text-brand-text text-xs font-body line-clamp-2 leading-snug">{prev.title}</span>
@@ -166,7 +166,7 @@ export default async function ArticlePage({ params }) {
               <a
                 href={`/blog/${next.slug}`}
                 className="pixel-border p-4 flex flex-col gap-1 items-end text-right hover:-translate-y-0.5 transition-transform"
-                style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+                style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
               >
                 <span className="text-brand-muted text-[8px]" style={{ fontFamily: 'var(--font-pixel)' }}>{navLabel(next, 'SIGUIENTE')} →</span>
                 <span className="text-brand-text text-xs font-body line-clamp-2 leading-snug">{next.title}</span>

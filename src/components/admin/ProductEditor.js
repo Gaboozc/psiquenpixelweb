@@ -135,7 +135,7 @@ export default function ProductEditor({ initial, categories = [], isNew = false 
       </Field>
 
       {/* ── Discount scheduler ─────────────────────────────────────── */}
-      <div className="pixel-border p-4 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <div className="pixel-border p-4 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <p className="text-brand-amber text-[9px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>
           ⚡ DESCUENTO PROGRAMADO (opcional)
         </p>

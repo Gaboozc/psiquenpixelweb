@@ -22,7 +22,7 @@ export default function TableOfContents({ headings = [], accentColor = 'purple' 
   return (
     <nav
       className="pixel-border p-4 mb-8"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
       aria-label="Tabla de contenidos"
     >
       <button

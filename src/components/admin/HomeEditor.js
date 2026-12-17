@@ -7,7 +7,7 @@ import { Field, ImageUpload } from '@/components/admin/ContentEditor';
 function BannerForm({ title, value, onChange }) {
   const set = (key) => (e) => onChange({ ...value, [key]: e.target.value });
   return (
-    <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+    <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <h2 className="text-brand-amber text-[10px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>{title}</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Field label="EYEBROW (línea superior)">
@@ -93,7 +93,7 @@ export default function HomeEditor({ initial }) {
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
       {/* Hero */}
-      <section className="pixel-border-purple p-5 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className="pixel-border-purple p-5 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <h2 className="text-brand-purple text-[10px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>⌂ HERO</h2>
 
         <Field label="FRASES ROTATIVAS (una por línea)">

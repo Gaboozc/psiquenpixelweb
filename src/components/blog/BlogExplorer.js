@@ -132,7 +132,7 @@ const BlogExplorer = ({ posts, sagas }) => {
       {hasFilters ? (
         filtered.length === 0 ? (
           <div className="pixel-border-purple p-12 text-center flex flex-col items-center gap-4"
-            style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+            style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
             <p className="text-brand-purple text-[9px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>▓▓▓</p>
             <p className="text-brand-muted text-sm font-body">Ningún post coincide con tu búsqueda.</p>
             <button type="button" onClick={clearFilters} className={chip(false, 'purple')} style={{ fontFamily: 'var(--font-pixel)' }}>

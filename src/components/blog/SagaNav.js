@@ -11,7 +11,7 @@ export default function SagaNav({ context }) {
   return (
     <aside
       className="pixel-border-amber p-4 mb-10"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
       aria-label={`Saga ${saga.title}`}
     >
       <details>

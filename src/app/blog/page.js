@@ -24,7 +24,7 @@ export default async function PostsPage() {
     >
       {posts.length === 0 ? (
         <div className="pixel-border-purple p-12 text-center flex flex-col items-center gap-4"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           <p className="text-brand-purple text-[9px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>
             ▓▓▓

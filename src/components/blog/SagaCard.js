@@ -9,7 +9,7 @@ const SagaCard = ({ slug, title, description, coverImage, games = [], totalParts
   <Link href={`/blog/saga/${slug}`} className="block group">
     <article
       className="pixel-border-amber h-full flex flex-col transition-all duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="w-full h-36 bg-brand-bg overflow-hidden relative">
         {coverImage ? (

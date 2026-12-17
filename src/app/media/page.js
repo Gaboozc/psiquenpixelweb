@@ -54,7 +54,7 @@ function MediaFeatures({ items, accentClass }) {
         <div
           key={f.label}
           className="flex items-center gap-3 pixel-border p-3"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           <span className={`${accentClass} text-[8px] shrink-0`} style={{ fontFamily: 'var(--font-pixel)' }}>▶</span>
           <div>

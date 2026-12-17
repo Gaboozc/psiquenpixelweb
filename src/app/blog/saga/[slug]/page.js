@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const cardStyle = { backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' };
+const cardStyle = { backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' };
 
 export default async function SagaPage({ params }) {
   const { slug } = await params;

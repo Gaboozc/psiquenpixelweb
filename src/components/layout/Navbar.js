@@ -35,7 +35,7 @@ const Navbar = () => {
       className={`sticky top-0 z-50 border-b border-brand-border transition-shadow duration-200 ${
         scrolled ? 'shadow-lg shadow-black/60' : ''
       }`}
-      style={{ backgroundImage: 'url(/navbar-background.png?v=3)', backgroundSize: '100% 100%' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-navbar-793.webp)', backgroundSize: '100% 100%' }}
     >
       <div className="w-full max-w-[1800px] mx-auto px-2 sm:px-4 xl:px-10">
         <div className="flex items-center h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 2xl:h-36">
@@ -102,7 +102,7 @@ const Navbar = () => {
       {open && (
         <div
           className="sm:hidden border-t border-brand-border/60 px-4 py-5"
-          style={{ backgroundImage: 'url(/navbar-background.png?v=3)', backgroundSize: '100% 100%' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-navbar-793.webp)', backgroundSize: '100% 100%' }}
         >
           <div className="grid grid-cols-3 gap-x-2 gap-y-4">
             {navLinks.map(({ href, label, icon }) => (

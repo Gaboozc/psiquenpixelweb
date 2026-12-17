@@ -13,7 +13,7 @@ const Footer = async () => {
   return (
     <footer
       className="border-t border-brand-border mt-auto"
-      style={{ backgroundImage: 'url(/navbar-background.png?v=3)', backgroundSize: '100% 100%' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-navbar-793.webp)', backgroundSize: '100% 100%' }}
     >
       {/* ── Main content ─────────────────────────────────────────────────── */}
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-6">

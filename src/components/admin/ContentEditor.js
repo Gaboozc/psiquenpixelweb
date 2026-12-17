@@ -132,7 +132,7 @@ export function PostEditor({ initial, onSave, saveLabel = 'Guardar Post' }) {
 
       {preview ? (
         <div className="pixel-border p-6 prose prose-invert max-w-none"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <h2 className="text-brand-text text-xl mb-2" style={{ fontFamily: 'var(--font-cinzel)' }}>{form.title || 'Sin título'}</h2>
           <p className="text-brand-muted text-xs mb-4 font-body">{[form.date, form.category, form.game].filter(Boolean).join(' · ')}</p>
           {form.coverImage && <img src={form.coverImage} alt="" className="w-full h-48 object-cover mb-4 pixel-border" />}
@@ -161,7 +161,7 @@ export function PostEditor({ initial, onSave, saveLabel = 'Guardar Post' }) {
           </div>
 
           {/* Saga */}
-          <div className="pixel-border p-4 space-y-3" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          <div className="pixel-border p-4 space-y-3" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
             <p className="text-brand-amber text-[9px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>
               ⚔ SAGA (opcional)
             </p>

@@ -33,7 +33,7 @@ export default async function ComunidadPage() {
         {/* ── Twitch ───────────────────────────────────────────────────── */}
         <section
           className="pixel-border p-8 flex flex-col gap-6 items-center text-center"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           {/* Live badge */}
           <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export default async function ComunidadPage() {
         {/* ── Discord ──────────────────────────────────────────────────── */}
         <section
           className="pixel-border-amber p-8 flex flex-col gap-6 items-center text-center"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           <p
             className="text-brand-amber text-[9px] tracking-widest"
@@ -133,7 +133,7 @@ export default async function ComunidadPage() {
           {/* Discord invite card */}
           <div
             className="w-full pixel-border p-6 flex flex-col items-center gap-4"
-            style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-brand-purple/20 border border-brand-purple/40 flex items-center justify-center">

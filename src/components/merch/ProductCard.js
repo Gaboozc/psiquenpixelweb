@@ -33,7 +33,7 @@ export default function ProductCard({ product }) {
   return (
     <article
       className="pixel-border flex flex-col h-full group hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform duration-150"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* Thumbnail */}
       <div

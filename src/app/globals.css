@@ -1,6 +1,4 @@
-/* Google Fonts must precede @import "tailwindcss" */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
-
+/* Fuentes: next/font en src/app/layout.js (sin @import duplicado de Google Fonts). */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -11,29 +9,37 @@
 
 /* Tailwind v4 theme: colors + fonts */
 @theme {
-  --color-brand-bg:          #0d0d0f;
-  --color-brand-surface:     #16151a;
-  --color-brand-border:      #2a2535;
-  --color-brand-purple:      #9b59f7;
-  --color-brand-purple-dim:  #6b3bbf;
-  --color-brand-amber:       #e8903a;
+  --color-brand-bg:          #0a0a12;
+  --color-brand-surface:     #12121e;
+  --color-brand-border:      #2a2a3e;
+  --color-brand-purple:      #8b5cf6;
+  --color-brand-purple-dim:  #5b21b6;
+  --color-brand-amber:       #EE924C;
   --color-brand-amber-dim:   #a8621a;
-  --color-brand-text:        #e8e6f0;
-  --color-brand-muted:       #8a8799;
+  --color-brand-text:        #f1effa;
+  --color-brand-muted:       #a9a6bd;
 
-  --font-pixel:  'Press Start 2P', monospace;
-  --font-cinzel: 'Cinzel', serif;
-  --font-body:   'Inter', sans-serif;
+  --font-pixel:  var(--font-press-start), 'Press Start 2P', monospace;
+  --font-cinzel: var(--font-cinzel-nf), 'Cinzel', serif;
+  --font-body:   var(--font-inter), 'Inter', sans-serif;
+}
+
+/* Alias usados en estilos inline (style={{ fontFamily: 'var(--font-pixel)' }}):
+   siempre emitidos, apuntando a las fuentes de next/font. */
+:root {
+  --font-pixel:  var(--font-press-start), 'Press Start 2P', monospace;
+  --font-cinzel: var(--font-cinzel-nf), 'Cinzel', serif;
+  --font-body:   var(--font-inter), 'Inter', sans-serif;
 }
 
 /* Base defaults */
 html {
-  background-color: #0d0d0f;
-  color: #e8e6f0;
+  background-color: #0a0a12;
+  color: #f1effa;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), 'Inter', sans-serif;
   background-color: transparent;
   color: #e8e6f0;
   overflow-x: clip;
@@ -41,9 +47,9 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0d0d0f; }
-::-webkit-scrollbar-thumb { background: #2a2535; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #9b59f7; }
+::-webkit-scrollbar-track { background: #0a0a12; }
+::-webkit-scrollbar-thumb { background: #2a2a3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
 
 /* Pixel border utilities */
 .pixel-border {

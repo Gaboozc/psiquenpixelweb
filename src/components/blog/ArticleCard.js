@@ -9,7 +9,7 @@ const ArticleCard = ({ title, excerpt, slug, date, tags = [], category, coverIma
   <Link href={`/blog/${slug}`} className="block group">
     <article
       className="pixel-border h-full flex flex-col transition-all duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:pixel-border-purple"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
 
       {/* Thumbnail — cover image if available, pixel art pattern otherwise */}

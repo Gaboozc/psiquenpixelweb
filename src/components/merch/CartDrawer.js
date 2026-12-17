@@ -21,7 +21,7 @@ export default function CartDrawer() {
         role="dialog"
         aria-label="Carrito de compra"
         className="fixed top-0 right-0 z-50 h-full w-full max-w-sm flex flex-col border-l border-brand-border shadow-2xl"
-        style={{ backgroundImage: 'url(/navbar-background.png?v=3)', backgroundSize: '100% 100%' }}
+        style={{ backgroundImage: 'url(/brand/pnp-fondo-navbar-793.webp)', backgroundSize: '100% 100%' }}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-brand-border shrink-0">

@@ -67,7 +67,7 @@ export default function FooterPergaminos({ mazmorra, support = {} }) {
   return (
     <div
       className="w-full max-w-xl pixel-border overflow-hidden"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* ── TOP: Newsletter ────────────────────────────────────────── */}
       <div className="px-4 sm:px-6 py-4 border-b border-brand-border/60">

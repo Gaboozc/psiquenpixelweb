@@ -29,7 +29,7 @@ export default function MazmorraSelector({ games, current }) {
       {/* Current */}
       {current && (
         <div className="pixel-border-amber p-4 mb-2"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <p className="text-brand-amber text-[8px] tracking-widest mb-1" style={{ fontFamily: 'var(--font-pixel)' }}>ACTUAL</p>
           <p className="text-brand-text text-sm font-body font-medium">{current.game || current.title}</p>
           {current.game && <p className="text-brand-muted text-xs font-body">{current.title}</p>}

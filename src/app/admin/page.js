@@ -31,7 +31,7 @@ async function getStats() {
 const StatCard = ({ label, value, href, color }) => (
   <Link href={href} className="block group">
     <div className="pixel-border p-6 flex flex-col gap-2 hover:-translate-y-0.5 transition-transform"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <span className={`text-[8px] tracking-widest ${color}`} style={{ fontFamily: 'var(--font-pixel)' }}>
         {label}
@@ -124,7 +124,7 @@ export default async function AdminDashboard() {
             ⚔ MAZMORRA DE LA SEMANA ACTUAL
           </h2>
           <div className="pixel-border-amber p-4 max-w-md"
-            style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
           >
             <p className="text-brand-amber text-xs font-body font-medium mb-1">{stats.mazmorra.game}</p>
             <p className="text-brand-text text-sm font-body mb-2">{stats.mazmorra.title}</p>

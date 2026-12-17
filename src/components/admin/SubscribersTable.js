@@ -68,7 +68,7 @@ export default function SubscribersTable({ initialSubscribers }) {
       {filtered.length === 0 ? (
         <div
           className="pixel-border p-12 text-center"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           <p className="text-brand-muted text-sm font-body">
             {query ? 'Sin resultados para esa búsqueda.' : 'No hay suscriptores aún.'}

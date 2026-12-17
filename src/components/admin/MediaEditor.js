@@ -19,7 +19,7 @@ function SectionForm({ title, accentClass, value, onChange, showChannelId = fals
     onChange({ ...value, features: [...value.features, { label: '', desc: '' }] });
 
   return (
-    <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+    <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <h2 className={`${accentClass} text-[10px] tracking-widest`} style={{ fontFamily: 'var(--font-pixel)' }}>
         {title}
       </h2>

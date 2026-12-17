@@ -109,7 +109,7 @@ export default async function Home() {
         <div className="max-w-4xl mx-auto">
           <div
             className="pixel-border-purple p-8 md:p-12 text-center flex flex-col items-center gap-6"
-            style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
           >
             <p
               className="text-brand-purple text-[9px] tracking-widest"
@@ -143,7 +143,7 @@ export default async function Home() {
         <div className="max-w-4xl mx-auto">
           <div
             className="pixel-border-amber p-8 md:p-12 text-center flex flex-col items-center gap-6"
-            style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
           >
             <p
               className="text-brand-amber text-[9px] tracking-widest"
