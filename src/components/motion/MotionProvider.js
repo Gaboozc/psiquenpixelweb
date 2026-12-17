@@ -61,15 +61,34 @@ function revealOnScroll(distance) {
   });
 }
 
+function setupReveals(ctx) {
+  ctx.add(() => {
+    const mm = gsap.matchMedia();
+    mm.add({ desktop: '(min-width: 1024px)', motion: MOTION_OK }, ({ conditions }) => {
+      if (conditions.motion) revealOnScroll(conditions.desktop ? 12 : 8);
+    });
+  });
+}
+
+// Se espera a que el navegador quede ocioso: las fronteras de Suspense
+// (loading.js) hidratan después del layout y GSAP no debe tocar su HTML antes.
+function whenIdle(fn) {
+  if ('requestIdleCallback' in window) {
+    const handle = window.requestIdleCallback(fn, { timeout: 1200 });
+    return () => window.cancelIdleCallback(handle);
+  }
+  const timer = window.setTimeout(fn, 300);
+  return () => window.clearTimeout(timer);
+}
+
 function useScrollReveals(pathname) {
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add({ desktop: '(min-width: 1024px)', motion: MOTION_OK }, ({ conditions }) => {
-        if (conditions.motion) revealOnScroll(conditions.desktop ? 12 : 8);
-      });
-    });
-    return () => ctx.revert();
+    const ctx = gsap.context(() => {});
+    const cancel = whenIdle(() => setupReveals(ctx));
+    return () => {
+      cancel();
+      ctx.revert();
+    };
   }, [pathname]);
 }
 

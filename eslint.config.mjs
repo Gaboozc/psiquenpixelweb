@@ -19,7 +19,6 @@ const PURE_LOGIC = [
 const LEGACY_FILES = [
   'src/components/admin/SagasManager.js',
   'src/components/admin/ContentEditor.js',
-  'src/components/ui/XpButton.js',
   'src/context/CartContext.js',
 ];
 
