@@ -1,9 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getSettings } from '@/lib/settings';
+import { FooterSocialFrames } from '@/components/social/SocialPixel';
 
 // Pie del sitio (mockup v4), alineado al mismo contenedor .wrap que la cabecera.
-// Los enlaces sociales salen de Ajustes del admin; sin enlace, apuntan a /comunidad.
+// Debajo, los botones pixel originales de redes dentro de sus dos marcos de
+// piedra (YouTube/Discord/Spotify e Instagram/Twitch). Los enlaces salen de
+// Ajustes del admin; sin enlace, apuntan a /comunidad.
 const EXPLORE = [
   { href: '/', label: 'Inicio' },
   { href: '/blog', label: 'Análisis' },
@@ -11,25 +14,8 @@ const EXPLORE = [
   { href: '/merch', label: 'La Forja (tienda)' },
 ];
 
-const SOCIAL = [
-  { key: 'twitch', label: 'Twitch', icon: 'icono-twitch-96' },
-  { key: 'discord', label: 'Discord', icon: 'icono-discord-96' },
-  { key: 'instagram', label: 'Instagram @psiquenpixel', icon: 'icono-instagram-96' },
-];
-
 function externalProps(href) {
-  return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-}
-
-function SocialLink({ item, href }) {
-  return (
-    <li>
-      <a className="flink" href={href} {...externalProps(href)}>
-        <Image className="flink-ico" src={`/brand/${item.icon}.webp`} width={96} height={96} alt="" unoptimized />
-        {item.label}
-      </a>
-    </li>
-  );
+  return /^https?:\/\//i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
 export default async function Footer() {
@@ -66,9 +52,9 @@ export default async function Footer() {
           <nav aria-label="Comunidad">
             <h2>COMUNIDAD</h2>
             <ul>
-              {SOCIAL.map((item) => (
-                <SocialLink key={item.key} item={item} href={social[item.key] || '/comunidad'} />
-              ))}
+              <li>
+                <Link href="/comunidad">Únete a la comunidad</Link>
+              </li>
               <li>
                 <a href={kofi} {...externalProps(kofi)}>
                   Ko-fi
@@ -77,6 +63,7 @@ export default async function Footer() {
             </ul>
           </nav>
         </div>
+        <FooterSocialFrames social={social} />
         <div className="copyright">
           <span>© 2026 Psique &apos;n&apos; Pixel — Las Mazmorras de la Mente</span>
           <span>@psiquenpixel</span>

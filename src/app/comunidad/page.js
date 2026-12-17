@@ -1,5 +1,6 @@
 import PageWrapper from '@/components/layout/PageWrapper';
-import Button from '@/components/ui/Button';
+import { SocialPixelButton, SocialPixelRow } from '@/components/social/SocialPixel';
+import { resolveSocialLink } from '@/lib/socialLinks';
 import { getTwitchStreamStatus } from '@/lib/twitch';
 import { getComunidad } from '@/lib/comunidad';
 import { getSettings } from '@/lib/settings';
@@ -15,6 +16,8 @@ export const dynamic = 'force-dynamic';
 export default async function ComunidadPage() {
   const [comunidad, settings] = await Promise.all([getComunidad(), getSettings()]);
   const { twitch: twitchCopy, discord } = comunidad;
+  const twitchLink = resolveSocialLink(settings.social.twitch);
+  const discordLink = resolveSocialLink(settings.social.discord);
 
   let twitch = { isLive: false };
   try {
@@ -100,11 +103,9 @@ export default async function ComunidadPage() {
             </div>
           )}
 
-          {settings.social.twitch && (
-            <Button variant="secondary" href={settings.social.twitch}>
-              VER EN TWITCH
-            </Button>
-          )}
+          <div className="social-cta">
+            <SocialPixelButton id="twitch" link={twitchLink} className="social-cta-btn" />
+          </div>
         </section>
 
         {/* ── Discord ──────────────────────────────────────────────────── */}
@@ -152,17 +153,9 @@ export default async function ComunidadPage() {
               </div>
             </div>
 
-            {settings.social.discord && (
-              <a
-                href={settings.social.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full text-center bg-brand-amber text-brand-bg text-[9px] tracking-widest py-3 hover:bg-brand-amber-dim transition-colors"
-                style={{ fontFamily: 'var(--font-pixel)', boxShadow: '3px 3px 0 #a8621a' }}
-              >
-                UNIRSE AL DISCORD ⚔
-              </a>
-            )}
+            <div className="social-cta">
+              <SocialPixelButton id="discord" link={discordLink} />
+            </div>
           </div>
 
           <p className="text-brand-muted text-[10px] font-body">
@@ -171,6 +164,14 @@ export default async function ComunidadPage() {
         </section>
 
       </div>
+
+      {/* ── Todas las redes: botones pixel originales ─────────────────── */}
+      <section className="mt-16 flex flex-col items-center gap-6 text-center" aria-labelledby="redes-title">
+        <h2 id="redes-title" className="text-brand-text text-base" style={{ fontFamily: 'var(--font-pixel)' }}>
+          Síguenos, héroe
+        </h2>
+        <SocialPixelRow social={settings.social} />
+      </section>
     </PageWrapper>
   );
 }
