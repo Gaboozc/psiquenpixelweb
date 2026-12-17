@@ -38,7 +38,7 @@ function watchHeadings(prose) {
 
 export default function ArticleProgress() {
   useEffect(() => {
-    const prose = document.querySelector('.prose');
+    const prose = document.querySelector('.article-prose');
     if (!prose) return undefined;
     const onScroll = () => paintProgress(prose);
     onScroll();

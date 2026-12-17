@@ -250,12 +250,12 @@ details[open] .chev-open{display:inline}
 .toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--px);font-size:12px;color:var(--violet-soft)}
 .toc a[aria-current]{color:var(--orange)}
 .toc-side{display:none}
-.prose{font-size:17px;line-height:1.75;max-width:60ch;color:#e6e3f1}
-.prose h2{font-size:24px;margin:44px 0 16px;color:var(--text);scroll-margin-top:24px}
-.prose h3{font-size:20px;margin:32px 0 12px;color:var(--violet-pale);font-family:var(--display)}
-.prose p{margin:0 0 1.15em}
-.prose strong{color:#fff;font-weight:600}
-.prose hr.sep{border:0;height:12px;margin:36px auto;width:120px;background:radial-gradient(circle,var(--violet) 2px,transparent 3px) 0 50%/24px 12px repeat-x;opacity:.8}
+.article-prose{font-size:17px;line-height:1.75;max-width:60ch;color:#e6e3f1}
+.article-prose h2{font-size:24px;margin:44px 0 16px;color:var(--text);scroll-margin-top:24px}
+.article-prose h3{font-size:20px;margin:32px 0 12px;color:var(--violet-pale);font-family:var(--display)}
+.article-prose p{margin:0 0 1.15em}
+.article-prose strong{color:#fff;font-weight:600}
+.article-prose hr.sep{border:0;height:12px;margin:36px auto;width:120px;background:radial-gradient(circle,var(--violet) 2px,transparent 3px) 0 50%/24px 12px repeat-x;opacity:.8}
 blockquote.pull{margin:32px 0;padding:18px 18px 18px 22px;border-left:4px solid var(--orange);background:linear-gradient(90deg,#1a1428 0%,#14121f 45%,var(--surface) 100%);hanging-punctuation:first last;quotes:"“" "”" "‘" "’"}
 blockquote.pull p{font-family:var(--display);font-size:21px;line-height:1.45;color:var(--text);margin:0}
 blockquote.pull p::before{content:open-quote}
@@ -323,7 +323,7 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
   .filters{flex-direction:row;align-items:center;justify-content:space-between}
   .search{flex:0 1 300px}
   .filters .search{order:1}
-  .prose{font-size:18px}
+  .article-prose{font-size:18px}
 }
 /* ---------- Desktop ≥ 1024 ---------- */
 @media (min-width:1024px){
@@ -404,7 +404,7 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 @media (min-width:768px){.states-2{grid-template-columns:1fr 1fr}}
 
 /* Línea de lectura: 60ch de Inter ≈ 680 px ≈ 81 caracteres. Para quedar en ~70–72 caracteres (WCAG 1.4.8) se limita a 53ch desde 640 px. */
-@media (min-width:640px){ .prose{max-width:53ch} }
+@media (min-width:640px){ .article-prose{max-width:53ch} }
 @media (max-width:639px){
   .episode{grid-template-columns:1fr;justify-items:start;gap:10px}
 }
@@ -500,6 +500,7 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 .product .pimg{position:relative}
 .product-soon{position:absolute;top:10px;left:10px}
 .card .thumb .card-soon-tag{position:absolute;right:12px;top:12px;left:auto}
+.card .thumb .badge{z-index:1}
 .field input{margin-top:8px}
 .products{margin-top:20px}
 @media (prefers-reduced-motion:reduce){
@@ -512,15 +513,15 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 /* ---------- App: artículo ---------- */
 .read-progress{position:sticky;top:0;z-index:30}
 .read-progress i,.toc-side .bar i{width:100%;transform-origin:left;transform:scaleX(var(--p,0))}
-.prose h2,.prose h3{scroll-margin-top:24px}
-.prose blockquote{margin:32px 0;padding:18px 18px 18px 22px;border-left:4px solid var(--orange);background:linear-gradient(90deg,#1a1428 0%,#14121f 45%,var(--surface) 100%);hanging-punctuation:first allow-end last;font-family:var(--display);font-size:20px;line-height:1.45;color:var(--text)}
-.prose blockquote p{margin:0}
-.prose,.prose p{hanging-punctuation:first allow-end last}
-@supports not (hanging-punctuation:first){.prose blockquote p{padding-left:.5em;text-indent:-.5em}}
-.prose a{color:var(--violet-soft);text-underline-offset:3px}
-.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.15em}
-.prose li{margin-bottom:.4em}
-.prose img{border:2px solid var(--line-strong);margin:24px 0}
+.article-prose h2,.article-prose h3{scroll-margin-top:24px}
+.article-prose blockquote{margin:32px 0;padding:18px 18px 18px 22px;border-left:4px solid var(--orange);background:linear-gradient(90deg,#1a1428 0%,#14121f 45%,var(--surface) 100%);hanging-punctuation:first allow-end last;font-family:var(--display);font-size:20px;line-height:1.45;color:var(--text)}
+.article-prose blockquote p{margin:0}
+.article-prose,.article-prose p{hanging-punctuation:first allow-end last}
+@supports not (hanging-punctuation:first){.article-prose blockquote p{padding-left:.5em;text-indent:-.5em}}
+.article-prose a{color:var(--violet-soft);text-underline-offset:3px}
+.article-prose ul,.article-prose ol{padding-left:1.3em;margin:0 0 1.15em}
+.article-prose li{margin-bottom:.4em}
+.article-prose img{border:2px solid var(--line-strong);margin:24px 0}
 .share .btn{min-height:44px}
 .share-status{flex-basis:100%;margin:0;min-height:1.2em;font-size:14px;color:var(--muted)}
 .section-bottom{padding-bottom:0}
@@ -533,4 +534,9 @@ a.card:active{transform:translate(2px,2px)}
 .not-found{gap:16px;padding-block:48px}
 .not-found h1{font-size:clamp(26px,6vw,40px)}
 .not-found-shield{width:min(60vw,220px);filter:drop-shadow(0 0 14px rgba(139,92,246,.45))}
+/* El plugin de tipografía de Tailwind también define .prose (en utilities);
+   por eso el cuerpo del artículo usa .article-prose. */
+.article-prose hr{border:0;height:12px;margin:36px auto;width:120px;background:radial-gradient(circle,var(--violet) 2px,transparent 3px) 0 50%/24px 12px repeat-x;opacity:.8}
+.breadcrumb li{display:inline-flex;align-items:center}
+.breadcrumb [aria-current]{display:inline-flex;align-items:center;min-height:44px}
 }

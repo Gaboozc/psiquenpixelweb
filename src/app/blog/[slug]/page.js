@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }) {
             </p>
             <TocMobile headings={h2s} />
             {/* Cuerpo: HTML del editor visual del admin (solo usuarios autenticados lo escriben). */}
-            <div className="prose" dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div className="article-prose" dangerouslySetInnerHTML={{ __html: post.content }} />
             <ArticleShare title={post.title} url={`${SITE}/blog/${post.slug}`} />
             <SagaNavigation {...nav} />
           </article>
