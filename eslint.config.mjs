@@ -10,6 +10,7 @@ const PURE_LOGIC = [
   'src/lib/newsletterForm.js',
   'src/lib/articleFallback.js',
   'src/lib/siteNav.js',
+  'src/lib/heroMedia.js',
 ];
 
 // Deuda previa fuera del alcance del rediseño (admin, carrito y XP): reglas
