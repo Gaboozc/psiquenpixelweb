@@ -1,3 +1,6 @@
+// OJO: este loading.js vive en el grupo (listado) a propósito. Si estuviera en
+// src/app/blog/, envolvería también /blog/[slug] y /blog/saga/[slug] en un
+// límite de streaming y sus notFound() responderían HTTP 200 (soft 404).
 // Estado de carga de /blog: esqueletos del mismo tamaño que las tarjetas (sin
 // salto de layout) y aviso de texto con role="status".
 const SKELETONS = ['a', 'b', 'c'];

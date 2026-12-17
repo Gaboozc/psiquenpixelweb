@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase';
+import { logReadFailure } from './readLog';
 import { getAllPosts } from './posts';
 import { rowToPost } from './articles';
 import { sanitizeSlug, httpError, dbError } from './adminArticles';
@@ -73,7 +74,7 @@ export async function getPublishedSagas(posts) {
       .filter((s) => s.count > 0)
       .sort((a, b) => (a.date < b.date ? 1 : -1));
   } catch (e) {
-    console.error('[supabase] list sagas:', e?.message ?? e);
+    logReadFailure('list sagas', e);
     return [];
   }
 }
@@ -86,7 +87,7 @@ export async function getSaga(slug) {
     const saga = assemble(rows[0], all.filter((p) => p.sagaSlug === slug));
     return saga.count > 0 ? saga : null;
   } catch (e) {
-    console.error(`[supabase] get saga ${slug}:`, e?.message ?? e);
+    logReadFailure(`get saga ${slug}`, e);
     return null;
   }
 }

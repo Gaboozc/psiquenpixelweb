@@ -2,6 +2,7 @@ import { marked } from 'marked';
 import { getSupabase } from './supabase';
 import { readingTime, withHeadingIds } from './reading';
 import { fallbackList, fallbackPost } from './articleFallback';
+import { logReadFailure } from './readLog';
 import { DEV_SAMPLE_POSTS } from './devSamples';
 
 // Data access for blog posts (which include the game analyses), backed by the
@@ -13,8 +14,7 @@ import { DEV_SAMPLE_POSTS } from './devSamples';
 //   (src/lib/devSamples.js), so the design can be worked on without credentials.
 
 function fail(scope, error) {
-  const message = typeof error?.message === 'string' ? error.message : 'error desconocido';
-  console.error(`[supabase] ${scope}: ${message}`);
+  logReadFailure(scope, error);
 }
 
 const fallbackInput = (table) => ({ table, env: process.env, samples: DEV_SAMPLE_POSTS });
