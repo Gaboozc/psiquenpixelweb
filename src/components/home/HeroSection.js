@@ -1,108 +1,47 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Button from '@/components/ui/Button';
+import Link from 'next/link';
+import HeroVideo from '@/components/home/HeroVideo';
 
-const DEFAULT_CTAS = [
-  { label: 'LEER POSTS', href: '/blog' },
-  { label: 'VER CATÁLOGO', href: '/merch' },
-];
-
-const useTypewriter = (phrases, speed = 55, pause = 2200) => {
-  const [displayed, setDisplayed] = useState('');
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [charIdx,   setCharIdx]   = useState(0);
-  const [deleting,  setDeleting]  = useState(false);
-
-  useEffect(() => {
-    if (!phrases.length) return;
-    const current = phrases[phraseIdx % phrases.length] ?? '';
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        setDisplayed(current.slice(0, charIdx + 1));
-        if (charIdx + 1 === current.length) {
-          setTimeout(() => setDeleting(true), pause);
-        } else {
-          setCharIdx((c) => c + 1);
-        }
-      } else {
-        setDisplayed(current.slice(0, charIdx - 1));
-        if (charIdx - 1 === 0) {
-          setDeleting(false);
-          setPhraseIdx((i) => (i + 1) % phrases.length);
-          setCharIdx(0);
-        } else {
-          setCharIdx((c) => c - 1);
-        }
-      }
-    }, deleting ? speed / 2 : speed);
-    return () => clearTimeout(timeout);
-  }, [charIdx, deleting, phraseIdx, phrases, speed, pause]);
-
-  return displayed;
-};
-
-export default function HeroSection({ phrases, ctas, videoUrl } = {}) {
-  const activePhrases = phrases?.length ? phrases : [];
-  const activeCtas = ctas?.length ? ctas : DEFAULT_CTAS;
-  const activeVideo = videoUrl || '/video/hero-bg.mp4';
-  const text = useTypewriter(activePhrases);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const handler = (e) => setReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
+// Hero de la home (mockup v4): poster inmediato + video ligero en todos los
+// dispositivos, <h1> real y alto en svh. Los CTA vienen del admin (Home).
+function HeroCta({ cta, index }) {
+  const className = index === 0 ? 'btn btn-primary' : 'btn btn-secondary';
   return (
-    <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden">
-      {/* Video background */}
-      {!reducedMotion && (
-        <video
-          src={activeVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 w-full h-full object-cover"
-          aria-hidden="true"
-        />
-      )}
+    <Link className={className} href={cta.href}>
+      {cta.label}
+    </Link>
+  );
+}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-bg/75 via-brand-bg/55 to-brand-bg/90" aria-hidden="true" />
-      <div className="absolute inset-0 scanlines" aria-hidden="true" />
-
-      <div className="relative z-10 w-full flex flex-col items-center gap-2 sm:gap-4">
+export default function HeroSection({ ctas = [], videoUrl = '' }) {
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-bg mobile" aria-hidden="true" />
+      <div className="hero-bg desktop" aria-hidden="true" />
+      <HeroVideo videoUrl={videoUrl} />
+      <div className="hero-shade" aria-hidden="true" />
+      <div className="wrap hero-inner">
         <Image
-          src="/logo-no-bg.png"
-          alt="Psique 'n' Pixel — Las Mazmorras de la Mente"
-          width={1200}
-          height={480}
+          className="hero-logo"
+          src="/brand/pnp-logo-800.webp"
+          width={800}
+          height={565}
+          alt="Escudo de Psique 'n' Pixel con las máscaras de la comedia y la tragedia"
+          unoptimized
           priority
-          sizes="(max-width: 640px) 140vw, (max-width: 768px) 90vw, (max-width: 1280px) 80vw, 70vw"
-          className="w-[140vw] max-h-[55vh] sm:max-h-none sm:w-[90vw] md:w-[80%] xl:w-[70%] max-w-none sm:max-w-5xl h-auto object-contain drop-shadow-[0_0_40px_rgba(155,89,247,0.4)]"
         />
-
-        {activePhrases.length > 0 && (
-          <p
-            className="px-4 text-brand-muted text-[9px] sm:text-[9px] md:text-[10px] tracking-widest text-center max-w-xs sm:max-w-sm md:max-w-lg min-h-[2.5rem] leading-relaxed"
-            style={{ fontFamily: 'var(--font-pixel)' }}
-          >
-            {text}<span className="cursor-blink">█</span>
+        <div className="hero-copy">
+          <p className="eyebrow">Análisis psicológico y cultural</p>
+          <h1 id="hero-title">Las mazmorras de la mente</h1>
+          <p className="lead">
+            Exploramos lo que los videojuegos dicen de nosotros: ego, trauma, ira, identidad y memoria, personaje a
+            personaje.
           </p>
-        )}
-
-        <div className="px-4 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full max-w-xs sm:max-w-none">
-          {activeCtas.map((cta, i) => (
-            <Button key={cta.href + i} variant={i === 0 ? 'primary' : 'secondary'} href={cta.href}>
-              {cta.label}
-            </Button>
-          ))}
+          <div className="btn-row">
+            {ctas.slice(0, 2).map((cta, i) => (
+              <HeroCta key={cta.href} cta={cta} index={i} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

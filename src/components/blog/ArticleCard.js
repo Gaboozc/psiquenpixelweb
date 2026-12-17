@@ -1,94 +1,38 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import Badge from '@/components/ui/Badge';
-import { formatDate } from '@/lib/format';
+import Link from 'next/link';
+import { cardBadge } from '@/lib/sagaOrder';
+import { formatReadingTime } from '@/lib/readingFormat';
+import { isTeaser } from '@/lib/blogFilters';
 
-// `sagaTitle` + `partLabel` are passed when the card is shown outside its saga
-// page (e.g. search results), so readers know it belongs to a series.
-const ArticleCard = ({ title, excerpt, slug, date, tags = [], category, coverImage, game, sagaTitle, partLabel }) => (
-  <Link href={`/blog/${slug}`} className="block group">
-    <article
-      className="pixel-border h-full flex flex-col transition-all duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:pixel-border-purple"
-      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
-    >
+// Tarjeta de análisis (mockup v4). Hover solo con puntero fino (CSS), foco
+// naranja y estado pulsado. compact: sin extracto ni "LEER" (relacionados).
+export const FALLBACK_COVER = '/brand/pnp-fondo-cards-768.webp';
 
-      {/* Thumbnail — cover image if available, pixel art pattern otherwise */}
-      <div className="w-full h-36 bg-brand-bg overflow-hidden relative">
-        {coverImage ? (
-          <Image
-            src={coverImage}
-            alt={title}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-          />
-        ) : (
-          <div
-            className="w-full h-full flex items-center justify-center"
-            style={{
-              backgroundImage: `
-                repeating-linear-gradient(45deg, #16151a 0, #16151a 4px, #0d0d0f 4px, #0d0d0f 8px),
-                repeating-linear-gradient(-45deg, rgba(155,89,247,0.05) 0, rgba(155,89,247,0.05) 2px, transparent 2px, transparent 6px)
-              `,
-            }}
-            aria-hidden="true"
-          >
-            <span className="text-brand-border text-[10px]" style={{ fontFamily: 'var(--font-pixel)' }}>▓▓▓</span>
-          </div>
-        )}
+function CardMeta({ teaser, readingTime, category }) {
+  return (
+    <div className="meta">
+      <span>{teaser ? 'Abrebocas' : formatReadingTime(readingTime, { short: true })}</span>
+      {category && <span>{category}</span>}
+    </div>
+  );
+}
+
+export default function ArticleCard({ compact = false, ...post }) {
+  const teaser = isTeaser(post);
+  const badge = cardBadge(post);
+  return (
+    <Link className={teaser ? 'card frame card-soon' : 'card frame'} href={`/blog/${post.slug}`} data-reveal>
+      <div className="thumb">
+        {badge && <span className="badge">{badge}</span>}
+        {teaser && <span className="badge badge-soon card-soon-tag">ABREBOCAS</span>}
+        <Image src={post.coverImage || FALLBACK_COVER} width={960} height={540} alt="" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
       </div>
-
-      {/* Content */}
-      <div className="p-4 flex flex-col flex-1 gap-3">
-        {/* Saga membership */}
-        {sagaTitle && (
-          <p className="text-brand-amber text-[8px] tracking-widest truncate" style={{ fontFamily: 'var(--font-pixel)' }}>
-            ⚔ {sagaTitle}{partLabel ? ` · ${partLabel}` : ''}
-          </p>
-        )}
-
-        {/* Category / game + date */}
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {game && <Badge color="amber">{game}</Badge>}
-            {category && <Badge color="purple">{category}</Badge>}
-          </div>
-          {date && (
-            <span
-              className="text-brand-muted text-[8px]"
-              style={{ fontFamily: 'var(--font-pixel)' }}
-            >
-              {formatDate(date)}
-            </span>
-          )}
-        </div>
-
-        {/* Title */}
-        <h3
-          className="text-brand-text text-sm leading-snug group-hover:text-brand-purple transition-colors"
-          style={{ fontFamily: 'var(--font-cinzel)' }}
-        >
-          {title}
-        </h3>
-
-        {/* Excerpt */}
-        <p className="text-brand-muted text-xs leading-relaxed flex-1 font-body line-clamp-3">
-          {excerpt}
-        </p>
-
-        {/* Tags */}
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto pt-2 border-t border-brand-border">
-            {tags.map((tag) => (
-              <Badge key={tag} color="muted">
-                #{tag}
-              </Badge>
-            ))}
-          </div>
-        )}
+      <div className="cbody">
+        <h3>{post.title}</h3>
+        {!compact && post.excerpt && <p>{post.excerpt}</p>}
+        <CardMeta teaser={teaser} readingTime={post.readingTime} category={post.category} />
+        {!compact && <span className="read">{teaser ? 'VER ABREBOCAS →' : 'LEER →'}</span>}
       </div>
-    </article>
-  </Link>
-);
-
-export default ArticleCard;
+    </Link>
+  );
+}

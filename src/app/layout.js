@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import StyledComponentsRegistry from '@/lib/StyledComponentsRegistry';
 import { CartProvider } from '@/context/CartContext';
 import { Analytics } from '@vercel/analytics/next';
+import MotionProvider from '@/components/motion/MotionProvider';
 
 const pressStart2P = Press_Start_2P({
   weight: '400',
@@ -78,6 +79,7 @@ export default function RootLayout({ children }) {
             <Footer />
           </CartProvider>
         </StyledComponentsRegistry>
+        <MotionProvider />
         <Analytics />
       </body>
     </html>
