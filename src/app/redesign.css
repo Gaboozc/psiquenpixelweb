@@ -524,4 +524,13 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 .share .btn{min-height:44px}
 .share-status{flex-basis:100%;margin:0;min-height:1.2em;font-size:14px;color:var(--muted)}
 .section-bottom{padding-bottom:0}
+/* ---------- App: estados ---------- */
+a.card:active{transform:translate(2px,2px)}
+.news .form-msg{margin-top:14px}
+.skeleton .sk{animation:pnp-pulse 1.4s ease-in-out infinite alternate}
+@keyframes pnp-pulse{from{opacity:.55}to{opacity:1}}
+.blog-loading{padding-block:32px}
+.not-found{gap:16px;padding-block:48px}
+.not-found h1{font-size:clamp(26px,6vw,40px)}
+.not-found-shield{width:min(60vw,220px);filter:drop-shadow(0 0 14px rgba(139,92,246,.45))}
 }
