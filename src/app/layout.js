@@ -68,8 +68,13 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col text-brand-text antialiased">
         <StyledComponentsRegistry>
           <CartProvider>
+            <a className="skip" href="#contenido">
+              Saltar al contenido
+            </a>
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="contenido" className="flex-1">
+              {children}
+            </main>
             <Footer />
           </CartProvider>
         </StyledComponentsRegistry>

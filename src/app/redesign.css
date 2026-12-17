@@ -472,4 +472,18 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 .menu-btn.menu-btn-img:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media (max-width:374px){ .menu-btn.menu-btn-img img{width:104px} }
 
+
+/* ---------- App: añadidos de la implementación (bloque layout y navbar) ---------- */
+.mobile-menu:not([hidden]){animation:pnp-menu-in 200ms var(--ease) both}
+.mobile-menu:not([hidden]) li{animation:pnp-rise-in 200ms var(--ease) both}
+.mobile-menu:not([hidden]) li:nth-child(2){animation-delay:40ms}
+.mobile-menu:not([hidden]) li:nth-child(3){animation-delay:80ms}
+.mobile-menu:not([hidden]) li:nth-child(4){animation-delay:120ms}
+.mobile-menu:not([hidden]) li:nth-child(5){animation-delay:160ms}
+@keyframes pnp-menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pnp-rise-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.site-header + main, main#contenido{display:block}
+@media (prefers-reduced-motion:reduce){
+  .mobile-menu:not([hidden]),.mobile-menu:not([hidden]) li{animation:none}
+}
 }
