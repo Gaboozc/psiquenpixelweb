@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase';
+import { logReadFailure } from './readLog';
 
 // Key → JSON store backed by the `site_content` table. Keys in use:
 // settings, media, comunidad, home, mazmorra, merch.
@@ -15,7 +16,7 @@ export async function readContent(key) {
     if (error) throw error;
     return data?.value ?? null;
   } catch (e) {
-    console.error(`[supabase] read site_content/${key}:`, e?.message ?? e);
+    logReadFailure(`read site_content/${key}`, e);
     return null;
   }
 }

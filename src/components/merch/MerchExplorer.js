@@ -76,7 +76,7 @@ export default function MerchExplorer({ products, categories }) {
       {/* ── Demo notice ──────────────────────────────────────────────── */}
       <div
         className="mt-14 pixel-border-purple p-5 text-center"
-        style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         <p
           className="text-brand-purple text-[8px] tracking-widest mb-1"

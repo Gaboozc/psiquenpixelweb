@@ -1,14 +1,35 @@
 import { marked } from 'marked';
 import { getSupabase } from './supabase';
 import { readingTime, withHeadingIds } from './reading';
+import { fallbackList, fallbackPost } from './articleFallback';
+import { logReadFailure } from './readLog';
+import { DEV_SAMPLE_POSTS } from './devSamples';
 
 // Data access for blog posts (which include the game analyses), backed by the
 // Supabase `posts` table. Public pages only see published rows.
-// Reads never throw: on a missing/misconfigured Supabase they log and return an
-// empty result, so a build or page render degrades to "no content yet".
+// Reads never throw: on a missing/misconfigured/unreachable Supabase they log
+// (only the error message, never keys or URLs with credentials) and fall back:
+// - production: empty result / null (404), as before;
+// - development (NODE_ENV === 'development'): local sample posts
+//   (src/lib/devSamples.js), so the design can be worked on without credentials.
 
 function fail(scope, error) {
-  console.error(`[supabase] ${scope}:`, error?.message ?? error);
+  logReadFailure(scope, error);
+}
+
+const fallbackInput = (table) => ({ table, env: process.env, samples: DEV_SAMPLE_POSTS });
+
+// Card shape for lists: no body, plus reading time (computed before dropping it).
+function toCard(post) {
+  const { content, ...card } = post;
+  return { ...card, readingTime: readingTime(content ?? '') };
+}
+
+// Body (HTML from the visual editor or legacy Markdown) → HTML + TOC headings.
+function renderPost(item) {
+  // marked passes HTML through untouched.
+  const { html, headings } = withHeadingIds(marked.parse(item.content ?? ''));
+  return { ...item, content: html, headings, readingTime: readingTime(item.content ?? '') };
 }
 
 // Row (snake_case) → object used by the UI (camelCase, same shape the markdown
@@ -31,25 +52,26 @@ export function rowToPost(r) {
   };
 }
 
+// Newest-first published rows (same query as before the redesign).
+function publishedQuery(table, limit) {
+  const q = getSupabase()
+    .from(table)
+    .select('*')
+    .eq('published', true)
+    .order('date', { ascending: false })
+    .order('created_at', { ascending: false });
+  return limit ? q.limit(limit) : q;
+}
+
 // Newest-first list of published rows. Card lists don't need the body.
 export async function listPublished(table, mapRow, { limit } = {}) {
   try {
-    let q = getSupabase()
-      .from(table)
-      .select('*')
-      .eq('published', true)
-      .order('date', { ascending: false })
-      .order('created_at', { ascending: false });
-    if (limit) q = q.limit(limit);
-    const { data, error } = await q;
+    const { data, error } = await publishedQuery(table, limit);
     if (error) throw error;
-    return (data ?? []).map((r) => {
-      const { content, ...card } = mapRow(r);
-      return card;
-    });
+    return (data ?? []).map((r) => toCard(mapRow(r)));
   } catch (e) {
     fail(`list ${table}`, e);
-    return [];
+    return fallbackList(fallbackInput(table)).slice(0, limit || undefined).map(toCard);
   }
 }
 
@@ -64,14 +86,11 @@ export async function getPublished(table, mapRow, slug) {
       .maybeSingle();
     if (error) throw error;
     if (!data) return null;
-    const item = mapRow(data);
-    // Bodies are HTML from the visual editor (or legacy Markdown); marked
-    // passes HTML through untouched.
-    const { html, headings } = withHeadingIds(marked.parse(item.content ?? ''));
-    return { ...item, content: html, headings, readingTime: readingTime(item.content ?? '') };
+    return renderPost(mapRow(data));
   } catch (e) {
     fail(`get ${table}/${slug}`, e);
-    return null;
+    const sample = fallbackPost({ slug, ...fallbackInput(table) });
+    return sample ? renderPost(sample) : null;
   }
 }
 

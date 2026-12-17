@@ -1,69 +1,74 @@
 import Image from 'next/image';
-import FooterSocialBox from '@/components/footer/FooterSocialBox';
-import FooterPergaminos from '@/components/footer/FooterPergaminos';
+import Link from 'next/link';
 import { getSettings } from '@/lib/settings';
-import { readContent } from '@/lib/siteContent';
+import { FooterSocialFrames } from '@/components/social/SocialPixel';
 
-// Mazmorra de la semana: the game analysis pinned from /admin/mazmorra (or null).
-const getMazmorra = () => readContent('mazmorra');
+// Pie del sitio (mockup v4), alineado al mismo contenedor .wrap que la cabecera.
+// El marco de piedra cuadrado con los botones pixel originales de las 5 redes
+// es una columna mas del grid. Los enlaces salen de Ajustes del admin; sin
+// enlace, apuntan a /comunidad.
+const EXPLORE = [
+  { href: '/', label: 'Inicio' },
+  { href: '/blog', label: 'Análisis' },
+  { href: '/media', label: 'Podcast' },
+  { href: '/merch', label: 'La Forja (tienda)' },
+];
 
-const Footer = async () => {
-  const [mazmorra, settings] = await Promise.all([getMazmorra(), getSettings()]);
+function externalProps(href) {
+  return /^https?:\/\//i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+}
+
+export default async function Footer() {
+  const { social, support } = await getSettings();
+  const kofi = support.kofi || '/comunidad';
 
   return (
-    <footer
-      className="border-t border-brand-border mt-auto"
-      style={{ backgroundImage: 'url(/navbar-background.png?v=3)', backgroundSize: '100% 100%' }}
-    >
-      {/* ── Main content ─────────────────────────────────────────────────── */}
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-6">
-
-        {/*
-          Mobile / tablet  → flex column, centered:
-            1. Pergaminos (full width)
-            2. Social box (centered)
-
-          Desktop xl+      → flex row:
-            [Copyright left] [Pergaminos center] [Social right]
-        */}
-        <div className="flex flex-col items-center gap-8 xl:flex-row xl:items-end xl:gap-6">
-
-          {/* Copyright sign
-              — last on mobile (order-3), first on desktop (order-1) */}
-          <div className="order-3 xl:order-1 shrink-0 flex justify-center xl:justify-start self-end">
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
             <Image
-              src="/footer-icons/footer-pnp.png"
-              alt="© Psique 'n' Pixel — Todos los derechos reservados"
-              width={480}
-              height={120}
-              sizes="(max-width: 640px) 176px, (max-width: 1024px) 224px, (max-width: 1280px) 288px, 320px"
-              className="w-44 sm:w-56 lg:w-72 xl:w-80 h-auto"
+              src="/brand/pnp-letrero-footer-640.webp"
+              width={640}
+              height={335}
+              alt="Psique 'n' Pixel — Las Mazmorras de la Mente"
+              unoptimized
             />
+            <p>
+              Análisis psicológico, narrativo y cultural de videojuegos. Bajamos a las mazmorras de la mente, un
+              juego a la vez.
+            </p>
           </div>
-
-          {/* Pergaminos de la Mazmorra
-              — first on mobile (order-1), center on desktop (order-2) */}
-          <div className="order-1 xl:order-2 w-full xl:flex-1 flex justify-center">
-            <FooterPergaminos mazmorra={mazmorra} support={settings.support} />
-          </div>
-
-          {/* Social box
-              — second on mobile (order-2), right on desktop (order-3) */}
-          <div className="order-2 xl:order-3 shrink-0 flex justify-center xl:justify-end self-start xl:self-end">
-            <FooterSocialBox links={settings.social} />
-          </div>
-
+          <nav aria-label="Explorar">
+            <h2>EXPLORAR</h2>
+            <ul>
+              {EXPLORE.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Comunidad">
+            <h2>COMUNIDAD</h2>
+            <ul>
+              <li>
+                <Link href="/comunidad">Únete a la comunidad</Link>
+              </li>
+              <li>
+                <a href={kofi} {...externalProps(kofi)}>
+                  Ko-fi
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <FooterSocialFrames social={social} />
         </div>
-      </div>
-
-      {/* ── Bottom strip ─────────────────────────────────────────────────── */}
-      <div className="border-t border-brand-border/30 py-2 px-4 text-center">
-        <p className="max-w-[1800px] mx-auto text-brand-border text-[9px] font-body tracking-widest">
-          © 2026 PSIQUE &apos;N&apos; PIXEL — LAS MAZMORRAS DE LA MENTE
-        </p>
+        <div className="copyright">
+          <span>© 2026 Psique &apos;n&apos; Pixel — Las Mazmorras de la Mente</span>
+          <span>@psiquenpixel</span>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

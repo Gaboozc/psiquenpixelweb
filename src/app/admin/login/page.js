@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
         <form
           onSubmit={handleSubmit}
           className="pixel-border-purple p-8 flex flex-col gap-5"
-          style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+          style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
         >
           <div>
             <label

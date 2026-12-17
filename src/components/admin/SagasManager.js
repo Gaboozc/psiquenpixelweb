@@ -49,7 +49,7 @@ function SagaForm({ initial, isNew, onDone, onCancel }) {
 
   return (
     <form onSubmit={submit} className="pixel-border p-5 space-y-4"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <p className="text-brand-amber text-[9px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>
         {isNew ? '+ NUEVA SAGA' : `EDITAR SAGA · ${initial.title}`}
       </p>
@@ -166,7 +166,7 @@ function SagaRow({ saga, onEdit, onChanged }) {
 
   return (
     <div className="pixel-border p-5 space-y-3"
-      style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="min-w-0">
           <p className="text-brand-text text-sm font-body font-semibold">{saga.title}</p>

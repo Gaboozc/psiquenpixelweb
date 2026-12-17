@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 // Match everything except Next.js internals and static public assets.
 // The proxy function itself guards only admin-related paths.
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon\\.ico|iconos|footer-icons|video|uploads|cards\\.png|navbar-background\\.png|logo).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon\\.ico|iconos|footer-icons|video|uploads|brand|cards\\.png|navbar-background\\.png|logo).*)'],
 };
 
 // ---------------------------------------------------------------------------

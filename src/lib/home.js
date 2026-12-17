@@ -4,10 +4,11 @@ export const DEFAULT_HOME = {
   hero: {
     phrases: [],
     ctas: [
-      { label: 'LEER POSTS', href: '/blog' },
-      { label: 'VER CATÁLOGO', href: '/merch' },
+      { label: 'LEER ANÁLISIS', href: '/blog' },
+      { label: 'VER PODCAST', href: '/#podcast' },
     ],
-    videoUrl: '/video/hero-bg.mp4',
+    // Vacío = video responsive aprobado (public/video/hero-{desktop,mobile}.*).
+    videoUrl: '',
   },
   mediaBanner: {
     eyebrow: '',

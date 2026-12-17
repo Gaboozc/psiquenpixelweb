@@ -41,7 +41,7 @@ export default function ComunidadEditor({ initial }) {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
-      <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className="pixel-border p-5 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <h2 className="text-brand-purple text-[10px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>▶ TWITCH</h2>
         <p className="text-brand-muted text-[11px] font-body">El estado en directo se detecta automáticamente. El enlace &quot;VER EN TWITCH&quot; se edita en Ajustes.</p>
         <Field label="DESCRIPCIÓN">
@@ -49,7 +49,7 @@ export default function ComunidadEditor({ initial }) {
         </Field>
       </section>
 
-      <section className="pixel-border-amber p-5 space-y-4" style={{ backgroundImage: 'url(/cards.png?v=2)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className="pixel-border-amber p-5 space-y-4" style={{ backgroundImage: 'url(/brand/pnp-fondo-cards-768.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <h2 className="text-brand-amber text-[10px] tracking-widest" style={{ fontFamily: 'var(--font-pixel)' }}>⚔ DISCORD</h2>
         <p className="text-brand-muted text-[11px] font-body">El enlace de invitación se edita en Ajustes.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

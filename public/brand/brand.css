@@ -1,0 +1,77 @@
+/* Psique 'n' Pixel — tokens de marca y fondos livianos (ejemplo, Rams, 2026-12-16)
+   Rutas relativas a /brand/ desde css/. Ajustar al copiar a public/.
+   Contrastes medidos: ver README.md, sección "Contraste". */
+
+:root {
+  /* Paleta pedida por Gabe */
+  --pnp-purple: #8b5cf6;
+  --pnp-orange: #EE924C;
+
+  /* Base oscura existente en globals.css (sin cambios) */
+  --pnp-bg: #0d0d0f;
+  --pnp-surface: #16151a;
+  --pnp-border: #2a2535;
+  --pnp-text: #e8e6f0;
+  --pnp-muted: #8a8799;
+
+  /* Texto sobre color de marca (medido) */
+  --pnp-on-purple: #0d0d0f; /* 4,59:1 sobre #8b5cf6: pasa AA solo en texto grande (>= 3:1) */
+  --pnp-on-orange: #0d0d0f; /* 8,18:1 sobre #EE924C: pasa AA texto normal */
+
+  /* Fondos */
+  --pnp-bg-cards: url("../fondos/pnp-fondo-cards-768.webp");
+  --pnp-bg-navbar: url("../fondos/pnp-fondo-navbar-793.webp");
+}
+
+body {
+  background-color: var(--pnp-bg);
+  color: var(--pnp-text);
+}
+
+/* Tarjetas, cajas y estados vacíos: textura de muro (cover, como hoy) */
+.pnp-bg-cards {
+  background-color: var(--pnp-bg);
+  background-image: var(--pnp-bg-cards);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Navbar, footer y carrito: muro con brillo morado (estirado 100% 100%, como hoy) */
+.pnp-bg-navbar {
+  background-color: var(--pnp-bg);
+  background-image: var(--pnp-bg-navbar);
+  background-size: 100% 100%;
+}
+
+/* Escritorio / pantallas densas: versión grande */
+@media (min-width: 1024px), (min-resolution: 2dppx) {
+  :root {
+    --pnp-bg-cards: url("../fondos/pnp-fondo-cards-1536.webp");
+    --pnp-bg-navbar: url("../fondos/pnp-fondo-navbar-1586.webp");
+  }
+}
+
+/* Ilustraciones grandes (logo, iconos de navegación): escalado suave por defecto.
+   La auditoría recomienda image-rendering: pixelated solo en sprites pequeños. */
+.pnp-pixel-sprite {
+  image-rendering: pixelated;
+}
+
+/* Enlaces y acentos */
+.pnp-accent-orange { color: var(--pnp-orange); } /* 8,18:1 sobre #0d0d0f */
+.pnp-accent-purple { color: var(--pnp-purple); } /* 4,59:1 sobre #0d0d0f: AA texto normal justo */
+
+/* Botón primario: texto oscuro sobre naranja cumple AA; sobre violeta solo texto grande */
+.pnp-btn-primary {
+  background: var(--pnp-orange);
+  color: var(--pnp-on-orange);
+}
+.pnp-btn-purple {
+  background: var(--pnp-purple);
+  color: var(--pnp-on-purple);
+}
+
+:focus-visible {
+  outline: 2px solid var(--pnp-orange);
+  outline-offset: 2px;
+}
