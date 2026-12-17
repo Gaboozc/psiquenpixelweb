@@ -38,3 +38,6 @@ Items pendientes de implementar. Ordenados por prioridad aproximada.
 - [ ] Configurar variables de entorno en Vercel para producción
 - [ ] Añadir Google Analytics o Plausible para métricas
 - [ ] Configurar ESLint pre-commit hook con Husky + lint-staged
+
+## Lint (rediseño mobile-first, dic 2026)
+- `eslint.config.mjs` (flat config de ESLint 9 / Next 16) apaga `react-hooks/set-state-in-effect`, `react-hooks/static-components` y `@next/next/no-img-element` solo en `SagasManager`, `ContentEditor`, `XpButton` y `CartContext`: ya incumplían esas reglas en `main` y quedan fuera del alcance del rediseño.
