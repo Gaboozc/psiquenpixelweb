@@ -509,4 +509,19 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
 /* ---------- App: blog ---------- */
 .saga-text{margin:0}
 .blog-body{padding-bottom:8px}
+/* ---------- App: artículo ---------- */
+.read-progress{position:sticky;top:0;z-index:30}
+.read-progress i,.toc-side .bar i{width:100%;transform-origin:left;transform:scaleX(var(--p,0))}
+.prose h2,.prose h3{scroll-margin-top:24px}
+.prose blockquote{margin:32px 0;padding:18px 18px 18px 22px;border-left:4px solid var(--orange);background:linear-gradient(90deg,#1a1428 0%,#14121f 45%,var(--surface) 100%);hanging-punctuation:first allow-end last;font-family:var(--display);font-size:20px;line-height:1.45;color:var(--text)}
+.prose blockquote p{margin:0}
+.prose,.prose p{hanging-punctuation:first allow-end last}
+@supports not (hanging-punctuation:first){.prose blockquote p{padding-left:.5em;text-indent:-.5em}}
+.prose a{color:var(--violet-soft);text-underline-offset:3px}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.15em}
+.prose li{margin-bottom:.4em}
+.prose img{border:2px solid var(--line-strong);margin:24px 0}
+.share .btn{min-height:44px}
+.share-status{flex-basis:100%;margin:0;min-height:1.2em;font-size:14px;color:var(--muted)}
+.section-bottom{padding-bottom:0}
 }
