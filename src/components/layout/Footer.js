@@ -4,9 +4,9 @@ import { getSettings } from '@/lib/settings';
 import { FooterSocialFrames } from '@/components/social/SocialPixel';
 
 // Pie del sitio (mockup v4), alineado al mismo contenedor .wrap que la cabecera.
-// Debajo, los botones pixel originales de redes dentro de sus dos marcos de
-// piedra (YouTube/Discord/Spotify e Instagram/Twitch). Los enlaces salen de
-// Ajustes del admin; sin enlace, apuntan a /comunidad.
+// El marco de piedra cuadrado con los botones pixel originales de las 5 redes
+// es una columna mas del grid. Los enlaces salen de Ajustes del admin; sin
+// enlace, apuntan a /comunidad.
 const EXPLORE = [
   { href: '/', label: 'Inicio' },
   { href: '/blog', label: 'Análisis' },
@@ -62,8 +62,8 @@ export default async function Footer() {
               </li>
             </ul>
           </nav>
+          <FooterSocialFrames social={social} />
         </div>
-        <FooterSocialFrames social={social} />
         <div className="copyright">
           <span>© 2026 Psique &apos;n&apos; Pixel — Las Mazmorras de la Mente</span>
           <span>@psiquenpixel</span>

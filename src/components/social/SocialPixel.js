@@ -29,8 +29,8 @@ export function SocialPixelButton({ id, link, className = '' }) {
   );
 }
 
-// Marco de piedra del footer, alargado en vertical (solo se repite la madera y
-// los laterales de piedra del centro) con las 5 redes en una columna.
+// Marco de piedra cuadrado original del footer, como una columna mas del grid,
+// con las 5 redes en 2 columnas dentro de la madera (2 + 2 + 1 centrado abajo).
 export function FooterSocialFrames({ social }) {
   const links = socialLinks(social);
   return (
@@ -38,9 +38,9 @@ export function FooterSocialFrames({ social }) {
       <div className="stone-frame">
         <Image
           className="stone-frame-bg"
-          src="/brand/pnp-marco-footer-alto-856.webp"
+          src="/brand/pnp-marco-footer-856.webp"
           width={856}
-          height={1512}
+          height={842}
           alt=""
           unoptimized
         />
