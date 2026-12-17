@@ -547,22 +547,18 @@ a.card:active{transform:translate(2px,2px)}
 .social-pixel:hover{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(139,92,246,.75))}
 .social-pixel:active{transform:translateY(0)}
 .social-pixel:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.footer-stones{display:grid;gap:24px;justify-items:center;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
-.stone-frame{position:relative;width:min(100%,360px);aspect-ratio:856/842;filter:drop-shadow(0 0 12px rgba(139,92,246,.45))}
+.footer-stones{display:grid;justify-items:center;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+.stone-frame{position:relative;width:min(100%,360px);aspect-ratio:856/1512;filter:drop-shadow(0 0 12px rgba(139,92,246,.45))}
 .stone-frame .stone-frame-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
-.stone-frame .stone-links{position:absolute;top:27%;bottom:11%;left:17%;right:13%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;gap:4px}
-.stone-frame .stone-links li{display:flex;align-items:center}
-.stone-frame .stone-links-2{top:30%;bottom:14%;left:18%;right:14%}
-/* 3 botones: mas angostos para que quepan en la madera sin pisar el borde de piedra inferior */
-.stone-frame .stone-links-3 .social-pixel{width:70%;margin-inline:auto}
-.stone-frame .stone-links-2 li{justify-content:center}
-.stone-frame .stone-links-2 .social-pixel{width:100%}
+/* Zona de madera: debajo del cartel "¡Síguenos, héroe!" y dentro de los bordes de piedra */
+.stone-frame .stone-links{position:absolute;top:19%;bottom:11.5%;left:18%;right:14%;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px}
+.stone-frame .stone-links li{display:flex;align-items:center;justify-content:center;width:88%}
+.stone-frame .stone-links .social-pixel{width:100%}
 .social-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;justify-items:center}
 .social-row li{width:100%;max-width:240px;display:flex;align-items:center}
 .social-cta{display:flex;justify-content:center;width:100%}
 .social-cta .social-pixel{width:min(100%,260px)}
 @media (min-width:640px){
-  .footer-stones{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;align-items:center}
   .social-row ul{grid-template-columns:repeat(3,minmax(0,240px));justify-content:center}
 }
 @media (min-width:1024px){

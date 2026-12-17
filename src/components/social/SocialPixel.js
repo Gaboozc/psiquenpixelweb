@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import {
   SOCIAL_NETWORKS,
-  FOOTER_SOCIAL_GROUPS,
+  FOOTER_SOCIAL_IDS,
   SOCIAL_FALLBACK,
   socialLinks,
 } from '@/lib/socialLinks';
@@ -29,37 +29,29 @@ export function SocialPixelButton({ id, link, className = '' }) {
   );
 }
 
-// Marco de piedra con un grupo de botones dentro de la zona de madera.
-export function StoneSocialFrame({ ids, links }) {
-  return (
-    <div className="stone-frame">
-      <Image
-        className="stone-frame-bg"
-        src="/brand/pnp-marco-footer-856.webp"
-        width={856}
-        height={842}
-        alt=""
-        unoptimized
-      />
-      <ul className={'stone-links stone-links-' + ids.length} aria-label="Redes sociales">
-        {ids.map((id) => (
-          <li key={id}>
-            <SocialPixelButton id={id} link={links[id]} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// Footer: los dos marcos originales (YouTube/Discord/Spotify e Instagram/Twitch).
+// Marco de piedra del footer, alargado en vertical (solo se repite la madera y
+// los laterales de piedra del centro) con las 5 redes en una columna.
 export function FooterSocialFrames({ social }) {
   const links = socialLinks(social);
   return (
     <div className="footer-stones">
-      {FOOTER_SOCIAL_GROUPS.map((ids) => (
-        <StoneSocialFrame key={ids[0]} ids={ids} links={links} />
-      ))}
+      <div className="stone-frame">
+        <Image
+          className="stone-frame-bg"
+          src="/brand/pnp-marco-footer-alto-856.webp"
+          width={856}
+          height={1512}
+          alt=""
+          unoptimized
+        />
+        <ul className="stone-links stone-links-5" aria-label="Redes sociales">
+          {FOOTER_SOCIAL_IDS.map((id) => (
+            <li key={id}>
+              <SocialPixelButton id={id} link={links[id]} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

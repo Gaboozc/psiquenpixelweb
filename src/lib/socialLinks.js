@@ -12,11 +12,8 @@ export const SOCIAL_NETWORKS = [
   { id: 'twitch', label: 'Twitch', ariaLabel: 'Síguenos en Twitch', icon: '/brand/social-twitch' },
 ];
 
-// Grupos originales del footer: cada uno dentro de su marco de piedra.
-export const FOOTER_SOCIAL_GROUPS = [
-  ['youtube', 'discord', 'spotify'],
-  ['instagram', 'twitch'],
-];
+// Footer: un único marco de piedra con las 5 redes en el orden original.
+export const FOOTER_SOCIAL_IDS = SOCIAL_NETWORKS.map((n) => n.id);
 
 const EXTERNAL = /^https?:\/\/\S+$/i;
 const INTERNAL = /^\/(?!\/)\S*$/;

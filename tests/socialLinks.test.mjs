@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SOCIAL_NETWORKS,
-  FOOTER_SOCIAL_GROUPS,
+  FOOTER_SOCIAL_IDS,
   SOCIAL_FALLBACK,
   resolveSocialLink,
   socialLinks,
@@ -12,8 +12,9 @@ test('las 5 redes en el orden original', () => {
   assert.deepEqual(SOCIAL_NETWORKS.map((n) => n.id), ['youtube', 'discord', 'spotify', 'instagram', 'twitch']);
 });
 
-test('footer: los dos grupos originales (YouTube/Discord/Spotify e Instagram/Twitch)', () => {
-  assert.deepEqual(FOOTER_SOCIAL_GROUPS, [['youtube', 'discord', 'spotify'], ['instagram', 'twitch']]);
+test('footer: un solo marco con las 5 redes en el orden original', () => {
+  assert.deepEqual(FOOTER_SOCIAL_IDS, ['youtube', 'discord', 'spotify', 'instagram', 'twitch']);
+  assert.deepEqual(FOOTER_SOCIAL_IDS, SOCIAL_NETWORKS.map((n) => n.id));
 });
 
 test('cada red tiene etiqueta, aria-label en español y asset optimizado', () => {
