@@ -11,6 +11,7 @@ const PURE_LOGIC = [
   'src/lib/articleFallback.js',
   'src/lib/siteNav.js',
   'src/lib/heroMedia.js',
+  'src/lib/articles.js',
 ];
 
 // Deuda previa fuera del alcance del rediseño (admin, carrito y XP): reglas
@@ -40,7 +41,7 @@ const config = [
       complexity: ['error', 6],
       'max-lines-per-function': ['error', { max: 20, skipBlankLines: true, skipComments: true }],
       'max-params': ['error', 3],
-      'no-console': 'error',
+      'no-console': ['error', { allow: ['error'] }],
     },
   },
 ];

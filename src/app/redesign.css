@@ -506,4 +506,7 @@ blockquote.pull footer{margin-top:10px;font-family:var(--mono);font-size:14px;co
   .hero-video{display:none}
   .hero-logo,.hero .btn-row .btn{animation:none}
 }
+/* ---------- App: blog ---------- */
+.saga-text{margin:0}
+.blog-body{padding-bottom:8px}
 }
